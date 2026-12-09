@@ -19,11 +19,19 @@ View the demo here: https://stunner.makethingsdostuff.com/
 <img width="1280" height="720" alt="stunner10" src="https://github.com/user-attachments/assets/7d31c56a-c071-4ea0-b502-0e6dc37664c9" />
 <img width="1280" height="720" alt="stunner11" src="https://github.com/user-attachments/assets/9d30178c-567a-4157-bc58-7d7da716f6e9" />
 
-## Important Usage Note
+## Agent Skills
 
-This codebase is intentionally optimized and complex. It is designed to be used effectively by coding agents operating with project context and architecture guidance.
+The Stunner 0.5.0 demo shows how several of the [13 Stunner agent skills](https://github.com/dotdotdashdev/stunner#agent-skills) apply in an app. Choose the skill that matches the behavior you want to build, then use the example as a reference:
 
-See the [Stunner skill catalog](https://github.com/dotdotdashdev/stunner#agent-skills) for scene setup, React, asset loading, cinematic rendering, Gaussian splats, diagnostics, terrain, skies, camera controls, fluid surfaces, dynamic displays, custom post-processing, and object picking with projected labels. For deeper API and architecture guidance, see the [engine context index](https://github.com/dotdotdashdev/stunner/blob/main/packages/stunner-core/documentation/context.md).
+| Demo | Skills and features |
+| --- | --- |
+| [Crowd](src/examples/crowd.ts) | `stunner-picking` for [instance tracking and speech bubbles](src/components/CanvasStage.tsx), `stunner-custom-post` for cel shading |
+| [City](src/examples/usd/city.ts) | `stunner-load-assets` for USD loading, `stunner-custom-post` for chromatic aberration |
+| [Hills](src/examples/hills/index.ts) | `stunner-landscape` for heightmap terrain, `stunner-sky` for the backdrop, `stunner-fluid` for water |
+| [Spacecraft](src/examples/spacecraft.ts) | `stunner-dynamic-surfaces` for the live in-scene display |
+| [Gaussian splats](src/examples/gsplat.ts) | `stunner-gsplat` for loading, framing, and rendering a scan |
+
+Run `npx skills add dotdotdashdev/stunner --skill stunner-setup stunner-react` from an app project to start with renderer and HUD integration. For API details, use the [engine context index](https://github.com/dotdotdashdev/stunner/blob/main/packages/stunner-core/documentation/context.md) or the copy shipped with the installed `@dotdotdash/stunner-core` package.
 
 ## Library Dependency Source
 
