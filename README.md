@@ -19,6 +19,13 @@ View the demo here: https://stunner.makethingsdostuff.com/
 <img width="1280" height="720" alt="stunner10" src="https://github.com/user-attachments/assets/7d31c56a-c071-4ea0-b502-0e6dc37664c9" />
 <img width="1280" height="720" alt="stunner11" src="https://github.com/user-attachments/assets/9d30178c-567a-4157-bc58-7d7da716f6e9" />
 
+## Quickstart
+
+1. Pull this repo
+2. `npm i`
+3. `npm run dev`
+4. Open [https://localhost:5173/](https://localhost:5173/) in your web browser
+
 ## Agent Skills
 
 The Stunner 0.5.0 demo shows how several of the [14 Stunner agent skills](https://github.com/dotdotdashdev/stunner#agent-skills) apply in an app. Choose the skill that matches the behavior you want to build, then use the example as a reference:

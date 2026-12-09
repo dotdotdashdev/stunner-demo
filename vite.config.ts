@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import basicSsl from '@vitejs/plugin-basic-ssl';
+import { realpathSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import localTsconfig from './tsconfig.app.local.json' with { type: 'json' };
@@ -24,7 +25,7 @@ export default defineConfig(({ command, mode, isPreview }) => {
     plugins: [react(), basicSsl()],
     server: {
       fs: {
-        allow: useLocalStunner ? [rootDir, localStunnerRoot] : [rootDir],
+        allow: useLocalStunner ? [rootDir, realpathSync(localStunnerRoot)] : [rootDir],
       },
       host: true,
     },

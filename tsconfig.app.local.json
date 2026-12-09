@@ -1,6 +1,7 @@
 {
   "extends": "./tsconfig.app.json",
   "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.local.tsbuildinfo",
     "paths": {
       "@dotdotdash/stunner-core": ["../stunner/packages/stunner-core/src/index.ts"],
       "@dotdotdash/stunner-core/*": ["../stunner/packages/stunner-core/src/*"],
