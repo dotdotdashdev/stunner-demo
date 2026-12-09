@@ -23,7 +23,7 @@ View the demo here: https://stunner.makethingsdostuff.com/
 
 This codebase is intentionally optimized and complex. It is designed to be used effectively by coding agents operating with project context and architecture guidance.
 
-See the [Stunner skill catalog](https://github.com/dotdotdashdev/stunner#agent-skills) for scene setup, React, asset loading, cinematic rendering, Gaussian splats, diagnostics, terrain, skies, camera controls, and water. For deeper API and architecture guidance, see the [engine context index](https://github.com/dotdotdashdev/stunner/blob/main/packages/stunner-core/documentation/context.md).
+See the [Stunner skill catalog](https://github.com/dotdotdashdev/stunner#agent-skills) for scene setup, React, asset loading, cinematic rendering, Gaussian splats, diagnostics, terrain, skies, camera controls, fluid surfaces, and dynamic displays. For deeper API and architecture guidance, see the [engine context index](https://github.com/dotdotdashdev/stunner/blob/main/packages/stunner-core/documentation/context.md).
 
 ## Library Dependency Source
 
