@@ -21,7 +21,7 @@ View the demo here: https://stunner.makethingsdostuff.com/
 
 ## Agent Skills
 
-The Stunner 0.5.0 demo shows how several of the [13 Stunner agent skills](https://github.com/dotdotdashdev/stunner#agent-skills) apply in an app. Choose the skill that matches the behavior you want to build, then use the example as a reference:
+The Stunner 0.5.0 demo shows how several of the [14 Stunner agent skills](https://github.com/dotdotdashdev/stunner#agent-skills) apply in an app. Choose the skill that matches the behavior you want to build, then use the example as a reference:
 
 | Demo | Skills and features |
 | --- | --- |
@@ -30,6 +30,7 @@ The Stunner 0.5.0 demo shows how several of the [13 Stunner agent skills](https:
 | [Hills](src/examples/hills/index.ts) | `stunner-landscape` for heightmap terrain, `stunner-sky` for the backdrop, `stunner-fluid` for water |
 | [Spacecraft](src/examples/spacecraft.ts) | `stunner-dynamic-surfaces` for the live in-scene display |
 | [Gaussian splats](src/examples/gsplat.ts) | `stunner-gsplat` for loading, framing, and rendering a scan |
+| [Flocking](src/examples/flocking.ts) | `stunner-compute` for a pre-scene simulation and GPU-written instance buffers. The skill includes a smaller standalone fountain. |
 
 Run `npx skills add dotdotdashdev/stunner --skill stunner-setup stunner-react` from an app project to start with renderer and HUD integration. For API details, use the [engine context index](https://github.com/dotdotdashdev/stunner/blob/main/packages/stunner-core/documentation/context.md) or the copy shipped with the installed `@dotdotdash/stunner-core` package.
 
