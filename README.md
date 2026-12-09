@@ -23,16 +23,11 @@ View the demo here: https://stunner.makethingsdostuff.com/
 
 This codebase is intentionally optimized and complex. It is designed to be used effectively by coding agents operating with project context and architecture guidance.
 
-If you are a coding agent, read the Stunner library context first:
-
-https://github.com/dotdotdashdev/stunner/blob/main/packages/stunner-core/documentation/context.md
+See the [Stunner skill catalog](https://github.com/dotdotdashdev/stunner#agent-skills) for renderer setup and React/HUD integration. For deeper API and architecture guidance, see the [engine context index](https://github.com/dotdotdashdev/stunner/blob/main/packages/stunner-core/documentation/context.md).
 
 ## Library Dependency Source
 
-This repository is the demo application and consumes Stunner from GitHub.
-
-- Library repo: https://github.com/dotdotdashdev/stunner
-- NPM dependency source: `stunner` from the GitHub URL in `package.json`
+This demo installs the `@dotdotdash/stunner-*` packages from npm. The source and skill catalog are in the [Stunner library repo](https://github.com/dotdotdashdev/stunner).
 
 ## Local Development
 
@@ -104,33 +99,13 @@ If the model still does not appear, confirm that `public/models/spacecraft/lands
 - See `packages/stunner-core/documentation/usd-package.md` (in the sibling
 	`stunner` repo) for the supported USD subset.
 
-## Local Library Iteration
-
-This demo is configured to resolve `@dotdotdash/stunner-core` and `@dotdotdash/stunner-react` from the sibling repository at `../stunner/packages/*/src` when the `STUNNER_SOURCE` environment variable is set to `local`.
-
-That means when you edit source in the `stunner` repo, Vite in `stunner-demo` picks those changes up directly.
-
-Expected folder layout:
-
-```text
-<parent>
-	stunner/
-	stunner-demo/
-```
-
-You can switch between local and installed library sources using :
-
-- `local` (default): use sibling `../stunner/packages/*`
-- `installed`: use `node_modules/stunner/packages/*`
-
 ## Static Deploy (S3 + CloudFront)
 
 This app produces a static `dist/` bundle and can be hosted from an S3 bucket behind CloudFront.
 
-1. Build using the installed library source (recommended for CI/deploy):
+1. Build using the installed npm packages:
 
 ```powershell
-$env:STUNNER_SOURCE = 'installed'
 npm run build
 ```
 

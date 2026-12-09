@@ -86,6 +86,14 @@ export const ExampleSelectorHud = ({ sandboxExample, onSelectExample }: ExampleS
               <li><b>Pinch / zoom</b> — Move in and out</li>
             </ul>
           </section>
+          <a
+            className="example-selector-skills-link"
+            href="https://github.com/dotdotdashdev/stunner#agent-skills"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Stunner Agent Skills
+          </a>
         </div>
       ) : null}
     </aside>
