@@ -181,6 +181,12 @@
   gap: 0.25rem;
 }
 
+.example-selector-skills-link {
+  justify-self: start;
+  color: #d4ddff;
+  font-size: 0.74rem;
+}
+
 .example-selector-help h4 {
   margin: 0;
   font-size: 0.7rem;

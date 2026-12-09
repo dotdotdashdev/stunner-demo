@@ -19,22 +19,35 @@ View the demo here: https://stunner.makethingsdostuff.com/
 <img width="1280" height="720" alt="stunner10" src="https://github.com/user-attachments/assets/7d31c56a-c071-4ea0-b502-0e6dc37664c9" />
 <img width="1280" height="720" alt="stunner11" src="https://github.com/user-attachments/assets/9d30178c-567a-4157-bc58-7d7da716f6e9" />
 
-## Important Usage Note
+## Quickstart
 
-This codebase is intentionally optimized and complex. It is designed to be used effectively by coding agents operating with project context and architecture guidance.
+1. Pull this repo
+2. `npm i`
+3. `npm run dev`
+4. Open [https://localhost:5173/](https://localhost:5173/) in your web browser
 
-If you are a coding agent, read the Stunner library context first:
+## Agent Skills
 
-https://github.com/dotdotdashdev/stunner/blob/main/packages/stunner-core/documentation/context.md
+The Stunner 0.5.0 demo shows how several of the [14 Stunner agent skills](https://github.com/dotdotdashdev/stunner#agent-skills) apply in an app. Choose the skill that matches the behavior you want to build, then use the example as a reference:
+
+| Demo | Skills and features |
+| --- | --- |
+| [Crowd](src/examples/crowd.ts) | `stunner-picking` for [instance tracking and speech bubbles](src/components/CanvasStage.tsx), `stunner-custom-post` for cel shading |
+| [City](src/examples/usd/city.ts) | `stunner-load-assets` for USD loading, `stunner-custom-post` for chromatic aberration |
+| [Hills](src/examples/hills/index.ts) | `stunner-landscape` for heightmap terrain, `stunner-sky` for the backdrop, `stunner-fluid` for water |
+| [Spacecraft](src/examples/spacecraft.ts) | `stunner-dynamic-surfaces` for the live in-scene display |
+| [Gaussian splats](src/examples/gsplat.ts) | `stunner-gsplat` for loading, framing, and rendering a scan |
+| [Flocking](src/examples/flocking.ts) | `stunner-compute` for a pre-scene simulation and GPU-written instance buffers. The skill includes a smaller standalone fountain. |
+
+Run `npx skills add dotdotdashdev/stunner --skill stunner-setup stunner-react` from an app project to start with renderer and HUD integration. For API details, use the [engine context index](https://github.com/dotdotdashdev/stunner/blob/main/packages/stunner-core/documentation/context.md) or the copy shipped with the installed `@dotdotdash/stunner-core` package.
 
 ## Library Dependency Source
 
-This repository is the demo application and consumes Stunner from GitHub.
-
-- Library repo: https://github.com/dotdotdashdev/stunner
-- NPM dependency source: `stunner` from the GitHub URL in `package.json`
+This demo installs the `@dotdotdash/stunner-*` packages from npm. A clean install requires the Stunner release listed in `package.json` to be available on npm. The source and skill catalog are in the [Stunner library repo](https://github.com/dotdotdashdev/stunner).
 
 ## Local Development
+
+Use Node.js 24, which matches the Stunner release workflow.
 
 1. Install dependencies:
 
@@ -53,6 +66,17 @@ npm run dev
 ```bash
 npm run build
 ```
+
+### Develop against a Stunner checkout
+
+Keep the library checkout at `../stunner` next to `stunner-demo` and run `npm ci` in that checkout. From `stunner-demo`, start the local-source server and run the matching TypeScript check with these commands:
+
+```bash
+npm run dev:local
+npm run typecheck:local
+```
+
+Local mode resolves all five Stunner packages and their subpaths from the sibling checkout through `tsconfig.app.local.json`. The demo still needs its own installed dependencies. The standard `npm run dev` and `npm run build` commands resolve Stunner from `node_modules`.
 
 ## Spacecraft Example Asset (Git LFS)
 
@@ -104,33 +128,13 @@ If the model still does not appear, confirm that `public/models/spacecraft/lands
 - See `packages/stunner-core/documentation/usd-package.md` (in the sibling
 	`stunner` repo) for the supported USD subset.
 
-## Local Library Iteration
-
-This demo is configured to resolve `@dotdotdash/stunner-core` and `@dotdotdash/stunner-react` from the sibling repository at `../stunner/packages/*/src` when the `STUNNER_SOURCE` environment variable is set to `local`.
-
-That means when you edit source in the `stunner` repo, Vite in `stunner-demo` picks those changes up directly.
-
-Expected folder layout:
-
-```text
-<parent>
-	stunner/
-	stunner-demo/
-```
-
-You can switch between local and installed library sources using :
-
-- `local` (default): use sibling `../stunner/packages/*`
-- `installed`: use `node_modules/stunner/packages/*`
-
 ## Static Deploy (S3 + CloudFront)
 
 This app produces a static `dist/` bundle and can be hosted from an S3 bucket behind CloudFront.
 
-1. Build using the installed library source (recommended for CI/deploy):
+1. Build using the installed npm packages:
 
 ```powershell
-$env:STUNNER_SOURCE = 'installed'
 npm run build
 ```
 

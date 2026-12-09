@@ -2,10 +2,10 @@
 
 This app produces a static `dist/` bundle and can be hosted from an S3 bucket behind CloudFront.
 
-1. Build using the installed library source (recommended for CI/deploy):
+1. Use Node.js 24 and install from npm after the Stunner version in `package.json` is published. Build the production bundle.
 
 ```powershell
-$env:STUNNER_SOURCE = 'installed'
+npm install
 npm run build
 ```
 
@@ -38,13 +38,4 @@ If you use AWS CLI for cache headers, upload HTML and hashed assets separately s
 
 - Error: `Cannot read properties of null (reading 'useState')`
 	- Usually indicates multiple React module instances made it into the bundle.
-	- Ensure the app is built from a clean install and with installed source mode:
-
-```powershell
-rm -r node_modules
-npm install
-$env:STUNNER_SOURCE = 'installed'
-npm run build
-```
-
-	- Re-upload `dist/` and invalidate CloudFront again.
+	- Run `npm ls react react-dom` to check the installed React tree. Rebuild from a clean checkout, re-upload `dist/`, and invalidate CloudFront.
