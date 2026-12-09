@@ -5,7 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:local": "vite --mode stunner-local",
     "build": "tsc -b && vite build",
+    "typecheck:local": "tsc -p tsconfig.app.local.json",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
@@ -37,7 +39,7 @@
     "eslint-plugin-react-refresh": "^0.5.8",
     "globals": "^17.15.0",
     "prettier": "^3.10.2",
-    "typescript": "^5.9.3",
+    "typescript": "~6.0.3",
     "typescript-eslint": "^8.75.0",
     "vite": "^8.4.2"
   }

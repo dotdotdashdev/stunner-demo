@@ -1,0 +1,17 @@
+{
+  "extends": "./tsconfig.app.json",
+  "compilerOptions": {
+    "paths": {
+      "@dotdotdash/stunner-core": ["../stunner/packages/stunner-core/src/index.ts"],
+      "@dotdotdash/stunner-core/*": ["../stunner/packages/stunner-core/src/*"],
+      "@dotdotdash/stunner-draco": ["../stunner/packages/stunner-draco/src/index.ts"],
+      "@dotdotdash/stunner-draco/*": ["../stunner/packages/stunner-draco/src/*"],
+      "@dotdotdash/stunner-gsplat": ["../stunner/packages/stunner-gsplat/src/index.ts"],
+      "@dotdotdash/stunner-gsplat/*": ["../stunner/packages/stunner-gsplat/src/*"],
+      "@dotdotdash/stunner-react": ["../stunner/packages/stunner-react/src/index.ts"],
+      "@dotdotdash/stunner-react/*": ["../stunner/packages/stunner-react/src/*"],
+      "@dotdotdash/stunner-usd": ["../stunner/packages/stunner-usd/src/index.ts"],
+      "@dotdotdash/stunner-usd/*": ["../stunner/packages/stunner-usd/src/*"]
+    }
+  }
+}

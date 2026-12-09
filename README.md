@@ -36,9 +36,11 @@ Run `npx skills add dotdotdashdev/stunner --skill stunner-setup stunner-react` f
 
 ## Library Dependency Source
 
-This demo installs the `@dotdotdash/stunner-*` packages from npm. The source and skill catalog are in the [Stunner library repo](https://github.com/dotdotdashdev/stunner).
+This demo installs the `@dotdotdash/stunner-*` packages from npm. A clean install requires the Stunner release listed in `package.json` to be available on npm. The source and skill catalog are in the [Stunner library repo](https://github.com/dotdotdashdev/stunner).
 
 ## Local Development
+
+Use Node.js 24, which matches the Stunner release workflow.
 
 1. Install dependencies:
 
@@ -57,6 +59,17 @@ npm run dev
 ```bash
 npm run build
 ```
+
+### Develop against a Stunner checkout
+
+Keep the library checkout at `../stunner` next to `stunner-demo` and run `npm ci` in that checkout. From `stunner-demo`, start the local-source server and run the matching TypeScript check with these commands:
+
+```bash
+npm run dev:local
+npm run typecheck:local
+```
+
+Local mode resolves all five Stunner packages and their subpaths from the sibling checkout through `tsconfig.app.local.json`. The demo still needs its own installed dependencies. The standard `npm run dev` and `npm run build` commands resolve Stunner from `node_modules`.
 
 ## Spacecraft Example Asset (Git LFS)
 
