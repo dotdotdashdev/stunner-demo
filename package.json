@@ -1,7 +1,7 @@
 {
   "name": "stunner-demo",
   "private": true,
-  "version": "0.4.3",
+  "version": "0.5.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -12,11 +12,11 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@dotdotdash/stunner-core": "^0.4.3",
-    "@dotdotdash/stunner-draco": "^0.4.3",
-    "@dotdotdash/stunner-gsplat": "^0.4.3",
-    "@dotdotdash/stunner-react": "^0.4.3",
-    "@dotdotdash/stunner-usd": "^0.4.3",
+    "@dotdotdash/stunner-core": "^0.5.0",
+    "@dotdotdash/stunner-draco": "^0.5.0",
+    "@dotdotdash/stunner-gsplat": "^0.5.0",
+    "@dotdotdash/stunner-react": "^0.5.0",
+    "@dotdotdash/stunner-usd": "^0.5.0",
     "@gltf-transform/core": "^4.5.1",
     "@gltf-transform/extensions": "^4.5.1",
     "draco3dgltf": "^1.5.9",
